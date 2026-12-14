@@ -8,10 +8,18 @@ import java.sql.SQLException;
  * DBConnection provides a utility for database connection
  */
 public class DBConnection {
-    // Database connection parameters
-    private static final String JDBC_URL = "jdbc:mysql://localhost:3306/project?autoReconnected=true&useSSL=false";
-    private static final String USERNAME = "root";
-    private static final String PASSWORD = "root"; // Set your database password here
+    // Database connection parameters.
+    // Read from environment variables so no credentials live in source code.
+    // Local development defaults: set DB_PASSWORD in your environment.
+    private static final String JDBC_URL = env("DB_URL",
+            "jdbc:mysql://localhost:3306/project?useSSL=false&allowPublicKeyRetrieval=true");
+    private static final String USERNAME = env("DB_USER", "root");
+    private static final String PASSWORD = env("DB_PASSWORD", "");
+
+    private static String env(String name, String fallback) {
+        String value = System.getenv(name);
+        return (value == null || value.isEmpty()) ? fallback : value;
+    }
 
     /**
      * Get database connection
