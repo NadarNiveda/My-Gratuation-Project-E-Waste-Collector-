@@ -32,7 +32,9 @@ public class DBConnection {
             Class.forName("com.mysql.cj.jdbc.Driver");
             
             // Return connection
-            return DriverManager.getConnection(JDBC_URL, USERNAME, PASSWORD);
+            Connection conn = DriverManager.getConnection(JDBC_URL, USERNAME, PASSWORD);
+            SchemaInit.ensure(conn);
+            return conn;
         } catch (ClassNotFoundException e) {
             throw new SQLException("JDBC Driver not found", e);
         } catch (SQLException e) {
